@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h1>New reconciliation</h1>
+  <p class="muted">Upload the GSTR-2B download from the GST portal and your purchase register for the same period.
+     Excel or CSV. Column names are detected automatically (e.g. “Invoice Number”, “Bill No”, “Supplier GSTIN”).</p>
+</section>
+
+<form class="upload" method="post" action="{{ url_for('run_reconcile') }}" enctype="multipart/form-data">
+  <div class="upload-pair">
+    <label class="drop">
+      <span class="drop-title">GSTR-2B</span>
+      <span class="drop-sub">What suppliers reported</span>
+      <input type="file" name="gov_file" accept=".xlsx,.xls,.csv" required>
+    </label>
+    <div class="vs">vs</div>
+    <label class="drop">
+      <span class="drop-title">Purchase register</span>
+      <span class="drop-sub">What you booked</span>
+      <input type="file" name="pur_file" accept=".xlsx,.xls,.csv" required>
+    </label>
+  </div>
+  <div class="upload-foot">
+    <input class="form-control cycle" name="cycle" placeholder="Return period, e.g. July 2026">
+    <button class="btn btn-ink">Reconcile</button>
+  </div>
+</form>
+<form method="post" action="{{ url_for('demo') }}" class="mt-2">
+  <button class="btn btn-link p-0 small">No files to hand? Run the July 2026 sample data</button>
+</form>
+
+<section class="history">
+  <h2>Previous reconciliations</h2>
+  {% if runs %}
+  <table class="table ledger">
+    <thead><tr><th>Period</th><th>Files</th><th class="num">Matched</th><th class="num">Issues</th><th>Run on</th></tr></thead>
+    <tbody>
+    {% for r in runs %}
+      <tr onclick="location.href='{{ url_for('dashboard', upload_id=r._id|string) }}'" class="clickable">
+        <td><a href="{{ url_for('dashboard', upload_id=r._id|string) }}">{{ r.cycle or 'Untitled' }}</a></td>
+        <td class="small muted">{{ r.gov_file }}<br>{{ r.purchase_file }}</td>
+        <td class="num">{{ r.summary.matched }} <span class="muted">({{ r.summary.match_rate }}%)</span></td>
+        <td class="num">{{ r.summary.total_rows - r.summary.matched }}</td>
+        <td class="small">{{ r.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">Nothing yet. Your reconciliations will be listed here.</p>
+  {% endif %}
+</section>
+{% endblock %}

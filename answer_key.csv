@@ -1,0 +1,26 @@
+Invoice (2B),Expected Status,Seeded Change
+INV-2026-0005,Matched,Bill no written as inv/2026/0005
+INV-2026-0015,Matched,Spaces in bill no
+INV-2026-0021,Matched,Vendor name with legal suffix
+INV-2026-0027,Matched,"GST off by ₹0.40 (rounding, within ±₹1)"
+INV-2026-0003,Mismatched,GSTIN digits transposed
+INV-2026-0018,Mismatched,GSTIN truncated (invalid)
+INV-2026-0034,Mismatched,Wrong state code 27
+INV-2026-0012,Mismatched,Leading zero dropped
+INV-2026-0029,Mismatched,Digits swapped 29→92
+INV-2026-0044,Mismatched,Wrong year in bill no
+INV-2026-0008,Mismatched,Date booked 5 days late
+INV-2026-0020,Mismatched,Month/day order swapped (unparseable as dd-mm)
+INV-2026-0039,Mismatched,Wrong month (Aug)
+INV-2026-0010,Mismatched,GST booked ₹500 higher
+INV-2026-0025,Mismatched,GST booked as zero
+INV-2026-0036,Mismatched,GST doubled (tax rate error)
+INV-2026-0047,Mismatched,GST ₹15 lower
+INV-2026-0013,Multiple Mismatches,Date + GST amount wrong
+INV-2026-0042,Multiple Mismatches,Bill no digits swapped + GST ₹100 high
+INV-2026-0016,Missing in Purchase Register,Not booked
+INV-2026-0031,Missing in Purchase Register,Not booked
+INV-2026-0049,Missing in Purchase Register,Not booked
+KL/26-27/118,Missing in GSTR-2B,Extra bill in books
+INV-2026-0051,Missing in GSTR-2B,Extra bill in books
+INV-2026-0040,Matched + Duplicate in Purchase Register,Booked twice

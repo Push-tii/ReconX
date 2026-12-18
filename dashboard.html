@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}ReconX — {{ run.cycle or 'Reconciliation' }}{% endblock %}
+{% block content %}
+<header class="dash-head">
+  <div>
+    <h1>{{ run.cycle or 'Reconciliation' }}</h1>
+    <p class="muted small mb-0">{{ run.gov_file }} vs {{ run.purchase_file }}</p>
+  </div>
+  <a class="btn btn-ink" href="{{ url_for('report', upload_id=upload_id) }}">Download Excel report</a>
+</header>
+
+<section class="strip-wrap">
+  <p class="strip-lead"><strong id="lead-matched">–</strong> of <span id="lead-total">–</span> GSTR-2B invoices
+    matched your books. <span id="lead-risk"></span></p>
+  <div id="strip" class="strip" aria-label="One cell per record, coloured by status"></div>
+  <div id="legend" class="legend"></div>
+</section>
+
+<div class="dash-grid">
+  <section class="results">
+    <div class="results-bar">
+      <div id="filters" class="filters" role="tablist"></div>
+      <input id="search" class="form-control form-control-sm" placeholder="Search invoice, GSTIN or vendor">
+    </div>
+    <div class="table-scroll">
+      <table class="table ledger" id="results">
+        <thead><tr><th>Status</th><th>Invoice</th><th>Vendor</th><th>GSTIN</th><th>Date</th>
+          <th class="num">GST (2B)</th><th class="num">GST (books)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="charts">
+      <figure><figcaption>What didn't match</figcaption><canvas id="fieldChart" height="190"></canvas></figure>
+      <figure><figcaption>Issues by vendor</figcaption><canvas id="vendorChart" height="190"></canvas></figure>
+    </div>
+  </section>
+
+  <aside class="chat">
+    <h2>Ask about this reconciliation</h2>
+    <div id="chatlog" class="chatlog" aria-live="polite">
+      <div class="msg bot">Ask me why an invoice didn't match, which vendors cause the most trouble, or for a summary.</div>
+    </div>
+    <div class="suggest" id="suggest">
+      <button>Summarise the results</button>
+      <button>Which vendors have the most issues?</button>
+      <button>Show GST amount mismatches</button>
+    </div>
+    <form id="chatform" class="chatform">
+      <input id="q" class="form-control" placeholder="e.g. Why is INV-2026-0013 mismatched?" autocomplete="off">
+      <button class="btn btn-ink">Ask</button>
+    </form>
+  </aside>
+</div>
+
+<dialog id="detail"><div id="detail-body"></div><form method="dialog"><button class="btn btn-sm btn-outline-secondary">Close</button></form></dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>const UPLOAD_ID = "{{ upload_id }}";</script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
